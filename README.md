@@ -16,6 +16,19 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Budget + Premier League database
+
+This app uses:
+
+- **Budget**: $100.0 bank (costs stored as tenths, e.g. 55 = $5.5)
+- **Premier League players DB (Postgres)**: populated from the public Fantasy Premier League API (`bootstrap-static`)
+
+### Configure Postgres
+
+1. Copy `.env.example` to `.env.local` and set `DATABASE_URL`.
+2. Start the dev server: `npm run dev`
+3. Go to `/store` and click **Sync PL DB** (or `POST /api/fpl/sync`) to import all players.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

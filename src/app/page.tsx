@@ -1,66 +1,102 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from "next/link";
+import AuthGate from "@/components/AuthGate";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
+    <main>
+      <AuthGate>
+        <div className="appShell">
+          <div style={{ textAlign: "center", marginBottom: 24 }}>
+            <h1
+              style={{
+                marginBottom: 8,
+                fontSize: 34,
+                fontWeight: 800,
+                letterSpacing: 1,
+                background:
+                  "linear-gradient(120deg, #ffdd55, #ff6b6b, #6b9dff)",
+                WebkitBackgroundClip: "text",
+                color: "transparent",
+              }}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
+              FutBet Hub
+            </h1>
+            <p style={{ margin: 0, opacity: 0.9 }}>
+              Choose where to go next: manage your fantasy squad or dive into the football
+              conversation.
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+              gap: 16,
+            }}
+          >
+            <Link
+              href="/team"
+              style={{
+                padding: 18,
+                borderRadius: 18,
+                border: "1px solid rgba(255,255,255,0.18)",
+                background:
+                  "radial-gradient(circle at top left, rgba(0,255,163,0.25), transparent 55%), rgba(0,0,0,0.5)",
+                textDecoration: "none",
+                color: "inherit",
+                display: "grid",
+                gap: 8,
+              }}
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+              <h2 style={{ margin: 0 }}>Fantasy Team</h2>
+              <p style={{ margin: 0, fontSize: 14, opacity: 0.9 }}>
+                Build your XI, manage your bench, and compete in leagues and knockouts.
+              </p>
+            </Link>
+
+            <Link
+              href="/footy-feed"
+              style={{
+                padding: 18,
+                borderRadius: 18,
+                border: "1px solid rgba(255,255,255,0.18)",
+                background:
+                  "radial-gradient(circle at top right, rgba(107,157,255,0.3), transparent 55%), rgba(0,0,0,0.5)",
+                textDecoration: "none",
+                color: "inherit",
+                display: "grid",
+                gap: 8,
+              }}
+            >
+              <h2 style={{ margin: 0 }}>Footy Feed</h2>
+              <p style={{ margin: 0, fontSize: 14, opacity: 0.9 }}>
+                See what football Twitter is talking about right now – trends, debates, and
+                breaking news.
+              </p>
+            </Link>
+
+            <Link
+              href="/world-cup-simulator"
+              style={{
+                padding: 18,
+                borderRadius: 18,
+                border: "1px solid rgba(255,255,255,0.18)",
+                background:
+                  "radial-gradient(circle at center, rgba(255,215,0,0.25), transparent 60%), rgba(0,0,0,0.5)",
+                textDecoration: "none",
+                color: "inherit",
+                display: "grid",
+                gap: 8,
+              }}
+            >
+              <h2 style={{ margin: 0 }}>World Cup 2026 Simulator</h2>
+              <p style={{ margin: 0, fontSize: 14, opacity: 0.9 }}>
+                Simulate the entire tournament – choose winners from group stage to final.
+              </p>
+            </Link>
+          </div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </AuthGate>
+    </main>
   );
 }
